@@ -20,6 +20,8 @@ body {
     background-color: #000;
     color: #fff;
     min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.4;
 }
 
 body,
@@ -90,7 +92,7 @@ img {
     align-items: center;
     gap: 10px;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 1rem;
 }
 
 .header-user-label {
@@ -109,8 +111,9 @@ img {
     right: 0;
     display: flex;
     top: 0;
-    gap: 12px;
+    gap: 16px;
     align-items: center;
+    justify-content: center;
     padding: 6px 10px;
     background-color: #fff;
     border: 2px solid #000;
@@ -124,13 +127,16 @@ img {
     color: #fff;
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 1rem;
 }
 
 .header-social img {
     display: block;
-    width: 30px;   /* ajustable */
-    height: 30px;  /* ajustable */
+    width: 34px;
+    height: 34px;
+    background-color: #fff;
+    padding: 8px;
+    border-radius: 12px;
 }
 
 /* ========================
@@ -234,15 +240,15 @@ img {
 
 .card p {
     margin: 4px 0;
-    font-size: 0.95rem;
-    line-height: 1.25;
+    font-size: 1rem;
+    line-height: 1.35;
 }
 
 .badge-video {
     display: inline-block;
     padding: 6px 10px;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 1rem;
     font-weight: 600;
     border: 2px solid #000;
     margin-bottom: 8px;
@@ -309,6 +315,30 @@ button:hover,
     text-align: center;
 }
 
+.messages {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.message {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 2px solid #000;
+    font-weight: 600;
+    background: #fff;
+    color: #000;
+}
+
+.message.success {
+    border-color: #2ecd46;
+}
+
+.message.error {
+    border-color: #b40000;
+}
+
 /* ========================
    FORM
 ======================== */
@@ -326,7 +356,7 @@ textarea {
     border: 2px solid #000;
     border-radius: 6px;
     margin-top: 6px;
-    font-size: 0.95rem;
+    font-size: 1rem;
 }
 
 .password-field {
@@ -391,7 +421,7 @@ textarea {
 /* ========================
    RESPONSIVE
 ======================== */
-@media (max-width: 720px) {
+@media (max-width: 768px) {
     .main-content {
         padding: 16px;
     }
@@ -415,13 +445,61 @@ textarea {
     }
 
     .header-inner {
+        display: flex;
         flex-direction: column;
-        gap: 12px;
+        align-items: center;
+        gap: 10px;
     }
 
     .header-user {
-        flex-direction: column;
+        order: 1;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
+        gap: 8px;
+    }
+
+    .header-logo {
+        order: 2;
+    }
+
+    .header-socials {
+        order: 3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .header-nav {
+        order: 4;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .header-user-label {
+        white-space: nowrap;
+    }
+
+    .header-social {
+        display: inline-flex;
+        align-items: center;
+        padding: 0;
+        margin: 0;
+    }
+
+    .header-social img {
+        display: block;
+        width: 34px;
+        height: 34px;
+        background: #fff;
+        padding: 8px;
+        border-radius: 12px;
     }
 
     .dashboard-shell {
@@ -439,7 +517,7 @@ textarea {
 .media-badge {
   background-color: #f1f1f1;
   color: #444;
-  font-size: 0.75rem;
+  font-size: 1rem;
   padding: 4px 8px;
   border-radius: 6px;
   font-weight: 500;
@@ -454,12 +532,12 @@ textarea {
   border-radius: 8px;
   padding: 10px;
   margin-top: 10px;
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 .presupuesto-box h4 {
   margin: 0 0 6px;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .presupuesto-link {
@@ -470,13 +548,67 @@ textarea {
   text-decoration: none;
 }
 
+.factura-final-box {
+  background: #f8fafc;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #000;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background: #f1f1f1;
+  font-weight: 700;
+}
+
+.table-empty {
+  text-align: center;
+  font-weight: 600;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
 .btn-aceptar-presupuesto {
   display: inline-block;
   margin-top: 10px;
   padding: 8px 12px;
   background-color: #5ace85;
   color: rgb(7, 7, 7);
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 600;
   border-radius: 6px;
   text-decoration: none;
@@ -508,7 +640,7 @@ input[type="file"] {
 
 input[type="file"]::file-selector-button {
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
     padding: 8px 14px;
     border-radius: 6px;
     border: 1px solid #ccc;
